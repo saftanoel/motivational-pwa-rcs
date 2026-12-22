@@ -1,0 +1,312 @@
+@import "tailwindcss";
+
+html, body {
+  width: 100%;
+  height: 100lvh;
+  min-height: 100lvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior-y: none;
+  /* Paint the physical OS safe-area with the navbar texture */
+  background-color: var(--bg-primary) !important;
+  background-image: linear-gradient(45deg, var(--pattern-color) 25%, transparent 25%, transparent 75%, var(--pattern-color) 75%, var(--pattern-color)), linear-gradient(45deg, var(--pattern-color) 25%, transparent 25%, transparent 75%, var(--pattern-color) 75%, var(--pattern-color)) !important;
+  background-size: 8px 8px !important;
+  background-position: 0 0, 4px 4px !important;
+  background-repeat: repeat !important;
+}
+
+#root {
+  width: 100%;
+  height: 100lvh;
+  min-height: 100lvh;
+  background-color: transparent;
+}
+
+:root {
+  --bg-primary: #fde9c7;
+  --bg-app: #FFF7F0;
+  --bg-secondary: #F8F2EE;
+  --bg-panel: #FDF5F2;
+  --bg-button: #FFFBF8;
+  --text-primary: #5E4B4B;
+  --accent-primary: #8B5E5E;
+  --border-light: #E9DCCF;
+  --shadow-color: rgba(139, 94, 94, 0.4);
+  --shadow-color-light: rgba(139, 94, 94, 0.2);
+  --shadow-color-btn: rgba(139, 94, 94, 0.6);
+  --pattern-color: rgba(139, 94, 94, 0.06);
+  --pattern-color-btn: rgba(139, 94, 94, 0.04);
+}
+
+[data-theme="cherry_blossom"] {
+  --bg-primary: #FFE5EC;
+  --bg-app: transparent;
+  --bg-secondary: #FFF0F5;
+  --bg-panel: #FFF0F5;
+  --bg-button: #FFFFFF;
+  --text-primary: #5C3A41;
+  --accent-primary: #D48C9E;
+  --border-light: #F2C4D3;
+  --shadow-color: rgba(212, 140, 158, 0.4);
+  --shadow-color-light: rgba(212, 140, 158, 0.2);
+  --shadow-color-btn: rgba(212, 140, 158, 0.6);
+  --pattern-color: rgba(212, 140, 158, 0.06);
+  --pattern-color-btn: rgba(212, 140, 158, 0.04);
+}
+
+[data-theme="lavender_dreams"] {
+  --bg-primary: #E6E6FA;
+  --bg-app: transparent;
+  --bg-secondary: #F4F4FD;
+  --bg-panel: #F4F4FD;
+  --bg-button: #FFFFFF;
+  --text-primary: #3B3B58;
+  --accent-primary: #9370DB;
+  --border-light: #D8BFD8;
+  --shadow-color: rgba(147, 112, 219, 0.4);
+  --shadow-color-light: rgba(147, 112, 219, 0.2);
+  --shadow-color-btn: rgba(147, 112, 219, 0.6);
+  --pattern-color: rgba(147, 112, 219, 0.06);
+  --pattern-color-btn: rgba(147, 112, 219, 0.04);
+}
+
+[data-theme="cocoa_warm"] {
+  --bg-primary: #D2B48C;
+  --bg-app: transparent;
+  --bg-secondary: #F5F5DC;
+  --bg-panel: #F5F5DC;
+  --bg-button: #FFFFFF;
+  --text-primary: #3E2723;
+  --accent-primary: #8D6E63;
+  --border-light: #D7CCC8;
+  --shadow-color: rgba(141, 110, 99, 0.4);
+  --shadow-color-light: rgba(141, 110, 99, 0.2);
+  --shadow-color-btn: rgba(141, 110, 99, 0.6);
+  --pattern-color: rgba(141, 110, 99, 0.06);
+  --pattern-color-btn: rgba(141, 110, 99, 0.04);
+}
+
+[data-theme="cozy_night"] {
+  --bg-primary: #21181A;
+  --bg-app: transparent;
+  --bg-secondary: #352528;
+  --bg-panel: #4A3438;
+  --bg-button: #5B4146;
+  --text-primary: #F8E7E7;
+  --accent-primary: #A3707B;
+  --border-light: #4A3438;
+  --shadow-color: rgba(0, 0, 0, 0.4);
+  --shadow-color-light: rgba(0, 0, 0, 0.2);
+  --shadow-color-btn: rgba(33, 24, 26, 0.6);
+  --pattern-color: rgba(248, 231, 231, 0.03);
+  --pattern-color-btn: rgba(248, 231, 231, 0.03);
+}
+
+@theme {
+  --color-theme-bg: var(--bg-primary);
+  --color-theme-app: var(--bg-app);
+  --color-theme-secondary: var(--bg-secondary);
+  --color-theme-panel: var(--bg-panel);
+  --color-theme-button: var(--bg-button);
+  --color-theme-text: var(--text-primary);
+  --color-theme-accent: var(--accent-primary);
+  --color-theme-border: var(--border-light);
+  
+  --color-cream: #F8F2EE;
+  --color-blush: #F7E6EB;
+  --color-pastel-pink: #FADDE8;
+  --color-warm-beige: #E9DCCF;
+  --color-peach: #FFE8D6;
+  --color-pink: #FFC0CB;
+  --color-light-grey: #F4F4F4;
+  --color-dark-brown: #5E4B4B;
+  --color-dusty-rose: #C4908A;
+  --color-berry: #C73866;
+  
+  --font-sans: 'Outfit Variable', sans-serif;
+  --font-pixel: 'Pixelify Sans Variable', monospace;
+  
+  /* Soft card shadows */
+  --shadow-pixel: 0 2px 8px rgba(94, 75, 75, 0.1);
+  --shadow-pixel-hover: 0 4px 12px rgba(94, 75, 75, 0.15);
+}
+
+@layer base {
+  body {
+    color: var(--color-dark-brown);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    
+    /* iOS PWA optimizations */
+    overscroll-behavior-y: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--color-dark-brown);
+  }
+
+  ::selection {
+    background-color: var(--color-pastel-pink);
+    color: var(--color-dark-brown);
+  }
+}
+
+@layer utilities {
+  /* Apply to all pixel-art images so they stay crisp */
+  .pixel-img {
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+  }
+
+:root {
+  --pixel-clip: polygon(
+    6px 0, calc(100% - 6px) 0, calc(100% - 6px) 2px, calc(100% - 4px) 2px, calc(100% - 4px) 4px, calc(100% - 2px) 4px, calc(100% - 2px) 6px, 100% 6px,
+    100% calc(100% - 6px), calc(100% - 2px) calc(100% - 6px), calc(100% - 2px) calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) calc(100% - 2px), calc(100% - 6px) calc(100% - 2px), calc(100% - 6px) 100%,
+    6px 100%, 6px calc(100% - 2px), 4px calc(100% - 2px), 4px calc(100% - 4px), 2px calc(100% - 4px), 2px calc(100% - 6px), 0 calc(100% - 6px),
+    0 6px, 2px 6px, 2px 4px, 4px 4px, 4px 2px, 6px 2px
+  );
+}
+
+.pixel-corners, .game-panel, .game-button {
+  border: none !important;
+  border-radius: 0px !important;
+  position: relative;
+  /* Outer element acts as the border */
+  background-color: var(--accent-primary) !important; 
+  background-image: none !important;
+  /* Padding reserves space for the 2px border */
+  padding: 2px;
+  clip-path: var(--pixel-clip);
+  box-shadow: none !important;
+}
+
+/* Inner element holds the background, texture, and bevels */
+.pixel-corners::before, .game-panel::before, .game-button::before {
+  content: "";
+  position: absolute;
+  top: 2px; left: 2px; right: 2px; bottom: 2px;
+  clip-path: var(--pixel-clip);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Ensure contents stay above the inner background */
+.pixel-corners > *, .game-panel > *, .game-button > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 
+ * Apply this class to any image that fills a pixel-container so its corners don't bleed 
+ */
+.clip-to-corners {
+  clip-path: var(--pixel-clip);
+}
+
+/* 
+ * Specific styling for game-panel 
+ */
+.game-panel::before {
+  background-color: var(--bg-panel);
+  box-shadow: 
+    inset 3px 3px 0px 0px rgba(255, 255, 255, 0.9),
+    inset -3px -3px 0px 0px var(--shadow-color),
+    inset 6px 6px 0px 0px rgba(255, 255, 255, 0.4),
+    inset -6px -6px 0px 0px rgba(0, 0, 0, 0.05);
+}
+
+.no-bevel::before {
+  box-shadow: none !important;
+}
+
+/* 
+ * Specific styling for game-button 
+ */
+.game-button {
+  transition: transform 0.05s linear, filter 0.05s linear;
+  transform: translateY(0);
+}
+
+.game-button::before {
+  background-color: var(--bg-button);
+  /* Subtle pixel checkerboard texture */
+  background-image: 
+    linear-gradient(45deg, var(--pattern-color-btn) 25%, transparent 25%, transparent 75%, var(--pattern-color-btn) 75%, var(--pattern-color-btn)), 
+    linear-gradient(45deg, var(--pattern-color-btn) 25%, transparent 25%, transparent 75%, var(--pattern-color-btn) 75%, var(--pattern-color-btn));
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+  box-shadow: 
+    inset 3px 3px 0px 0px rgba(255, 255, 255, 1),
+    inset -3px -3px 0px 0px var(--shadow-color-btn);
+  transition: box-shadow 0.05s linear;
+}
+
+/* Pressed state darkens ENTIRE button and sinks it */
+.game-button:active, .game-button-active {
+  transform: translateY(4px);
+  filter: brightness(0.85);
+}
+
+.game-button:active::before, .game-button-active::before {
+  box-shadow: 
+    inset 3px 3px 0px 0px var(--shadow-color-btn),
+    inset -3px -3px 0px 0px rgba(255, 255, 255, 0.6);
+}
+
+/* Subtler press animation for bottom navbar buttons */
+.nav-button:active, .nav-button.game-button-active {
+  transform: translateY(2px) !important;
+  filter: brightness(0.95) !important;
+}
+
+.nav-button:active::before, .nav-button.game-button-active::before {
+  box-shadow: 
+    inset 3px 3px 0px 0px var(--shadow-color),
+    inset -3px -3px 0px 0px rgba(255, 255, 255, 0.8) !important;
+}
+
+.pixel-divider {
+  border-right: 2px solid var(--accent-primary);
+}
+
+.pixel-nav {
+  position: relative;
+  border-top: 4px solid var(--accent-primary);
+  box-shadow: inset 0px 3px 0px 0px rgba(255, 255, 255, 0.7);
+}
+
+  .animate-float-slow {
+    animation: float 20s ease-in-out infinite alternate;
+  }
+  
+  .animate-float-slower {
+    animation: float 30s ease-in-out infinite alternate-reverse;
+  }
+  
+  .animate-shake {
+    animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+  }
+  
+  @keyframes float {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); }
+    50% { transform: translateY(-20px) translateX(10px) rotate(5deg); }
+    100% { transform: translateY(-40px) translateX(-10px) rotate(-5deg); }
+  }
+  
+  @keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0) rotate(-2deg); }
+    20%, 80% { transform: translate3d(2px, 0, 0) rotate(2deg); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0) rotate(-4deg); }
+    40%, 60% { transform: translate3d(4px, 0, 0) rotate(4deg); }
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+}
