@@ -112,3 +112,13 @@ If storage is unavailable (for example in some private-browsing modes) the app s
 - [ASSETS.md](ASSETS.md): every image and font, with its origin and status
 - [licenses/](licenses/): the font licences (SIL Open Font License 1.1)
 - [docs/PHASE_B.md](docs/PHASE_B.md): provisional design notes for possible future work; **not implemented**
+
+## License
+
+The original source code of this project is licensed under the [MIT License](LICENSE). This covers the application code, tests, build and audit scripts, configuration, and the project's own documentation.
+
+The MIT License does **not** cover:
+
+- the images and other visual assets listed in [ASSETS.md](ASSETS.md), or any other third-party visual or media files;
+- the Outfit and Pixelify Sans fonts, which remain under their own SIL Open Font License 1.1 (see [licenses/](licenses/));
+- third-party dependencies, which keep their own licences.
